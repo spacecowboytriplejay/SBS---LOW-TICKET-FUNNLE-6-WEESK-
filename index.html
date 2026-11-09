@@ -72,6 +72,10 @@
   .checks div b{color:var(--dim);font-family:'JetBrains Mono';font-size:11px;margin-right:8px;}
   .vsl{max-width:720px;margin:34px auto 0;aspect-ratio:16/9;background:var(--card);border:1px solid var(--line2);border-radius:11px;display:flex;align-items:center;justify-content:center;color:#5a5560;font-family:'JetBrains Mono';font-size:12px;letter-spacing:2px;overflow:hidden;}
   .vsl iframe{width:100%;height:100%;border:0;}
+  .vsl .schem{width:100%;height:100%;display:block;letter-spacing:0;}
+  .schem-flow{animation:schemflow 1.6s linear infinite;}
+  @keyframes schemflow{to{stroke-dashoffset:-22;}}
+  @media(prefers-reduced-motion:reduce){.schem-flow{animation:none;}.schem-dot{display:none;}}
   .cta{display:inline-block;background:#f4f4f6;color:#07070a;font-weight:700;font-size:16px;padding:17px 44px;margin-top:30px;text-decoration:none;border-radius:10px;box-shadow:0 0 44px rgba(140,190,255,.25);transition:transform .15s,box-shadow .15s;cursor:pointer;}
   .cta:hover{transform:translateY(-2px);box-shadow:0 0 70px rgba(190,140,255,.55);}
   .dates{font-family:'JetBrains Mono';font-size:11px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;margin-top:16px;}
@@ -460,7 +464,7 @@
   .ba2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:28px 0 36px;text-align:left;}
   .bacard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;}
   .bacard .who{font-weight:700;font-size:16px;} .bacard .role{font-family:'JetBrains Mono';font-size:10.5px;letter-spacing:1.5px;color:var(--dim);text-transform:uppercase;margin-top:2px;}
-  .bacard .res{font-family:'Michroma';font-size:14px;color:var(--lav);margin:12px 0 14px;line-height:1.45;}
+  .bacard .bres{font-family:'Michroma';font-size:14px;color:var(--lav);margin:12px 0 14px;line-height:1.45;}
   .bacard .row{display:grid;grid-template-columns:1fr 18px 1fr;gap:10px;align-items:start;}
   @media(max-width:520px){.bacard .row{grid-template-columns:1fr;}.bacard .row .ar{display:none;}}
   .bacard .lab{font-family:'JetBrains Mono';font-size:9.5px;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;}
@@ -537,10 +541,10 @@
       <a href="https://www.instagram.com/blainerileylifts/" target="_blank"><img src="avatars/blaine.jpg" alt="Blaine Riley"></a>
       <a href="https://www.instagram.com/tayne_devilliers/" target="_blank"><img src="avatars/tayne.jpg" alt="Tayne De Villiers"></a>
       <a href="https://www.instagram.com/iamsimoneestelle/" target="_blank"><img src="avatars/simone.jpg" alt="Simone Estelle"></a>
-      <a href="#" title="Jandre de Beer"><img src="avatars/jandre.jpg" alt="Jandre de Beer"></a>
+      <a title="Jandre de Beer" aria-label="Jandre de Beer"><img src="avatars/jandre.jpg" alt="Jandre de Beer"></a>
       <a href="https://www.instagram.com/edgars_podnieks/" target="_blank" title="Edgars Podnieks"><img src="avatars/edgars.jpg" alt="Edgars Podnieks"></a>
-      <a href="#" title="Buntu Majaja"><img src="avatars/buntu.jpg" alt="Buntu Majaja"></a>
-      <a href="#" title="Dean White"><span class="init">DW</span></a>
+      <a title="Buntu Majaja" aria-label="Buntu Majaja"><img src="avatars/buntu.jpg" alt="Buntu Majaja"></a>
+      <a title="Dean White" aria-label="Dean White"><span class="init">DW</span></a>
       <a href="https://www.instagram.com/amandaancheta_/" target="_blank" title="Amanda Ancheta"><img src="avatars/amanda.jpg" alt="Amanda Ancheta"></a>
       <a href="https://www.instagram.com/deyabazan/" target="_blank" title="Deya Bazan"><img src="avatars/deya.jpg" alt="Deya Bazan"></a>
       <a href="https://www.instagram.com/growthwithb/" target="_blank"><img src="avatars/brandon.jpg" alt="Brandon Kour"></a>
@@ -550,7 +554,7 @@
       <a href="https://www.stpeteskinandlaser.com/" target="_blank" title="St. Petersburg Skin and Laser"><img src="avatars/spsl.jpg" alt="SPSL"></a>
     </div>
     <div class="facecap">founders · creators · finance · fitness · medical · media, the operators behind the machines</div>
-    <div class="vsl" id="vslSlot">[ VSL EMBED SLOT ]</div>
+    <div class="vsl" id="vslSlot"><svg class="schem" viewBox="0 0 720 405" role="img" aria-label="Content factory schematic: you feed agents, agents feed distribution, distribution feeds conversion, and the signal from results rewrites the plan."><path d="M110,200 a250,138 0 1,1 500,0 a250,138 0 1,1 -500,0" fill="none" stroke="#be8cff" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="4 7" class="schem-flow"/><circle class="schem-dot" r="4" fill="#be8cff"><animateMotion dur="9s" begin="0.0s" repeatCount="indefinite" path="M110,200 a250,138 0 1,1 500,0 a250,138 0 1,1 -500,0"/></circle><circle class="schem-dot" r="4" fill="#be8cff"><animateMotion dur="9s" begin="-1.8s" repeatCount="indefinite" path="M110,200 a250,138 0 1,1 500,0 a250,138 0 1,1 -500,0"/></circle><circle class="schem-dot" r="4" fill="#be8cff"><animateMotion dur="9s" begin="-3.6s" repeatCount="indefinite" path="M110,200 a250,138 0 1,1 500,0 a250,138 0 1,1 -500,0"/></circle><circle class="schem-dot" r="4" fill="#be8cff"><animateMotion dur="9s" begin="-5.4s" repeatCount="indefinite" path="M110,200 a250,138 0 1,1 500,0 a250,138 0 1,1 -500,0"/></circle><circle class="schem-dot" r="4" fill="#be8cff"><animateMotion dur="9s" begin="-7.2s" repeatCount="indefinite" path="M110,200 a250,138 0 1,1 500,0 a250,138 0 1,1 -500,0"/></circle><circle cx="360" cy="200" r="62" fill="rgba(190,140,255,.07)" stroke="#be8cff" stroke-opacity=".6"/><text x="360" y="194" text-anchor="middle" font-family="Michroma,sans-serif" font-size="15" fill="#cdb4ff" letter-spacing="1">THE</text><text x="360" y="214" text-anchor="middle" font-family="Michroma,sans-serif" font-size="15" fill="#cdb4ff" letter-spacing="1">FACTORY</text><g><rect x="252" y="31" width="216" height="62" rx="10" fill="#0c0c11" stroke="#cdb4ff" stroke-opacity=".55"/><text x="360" y="57" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="15" font-weight="700" letter-spacing="1.5" fill="#f4f4f6">01 · YOU</text><text x="360" y="79" text-anchor="middle" font-family="Inter,sans-serif" font-size="13.5" fill="#9a9aa4">voice · face · judgement</text></g><g><rect x="490" y="126" width="216" height="62" rx="10" fill="#0c0c11" stroke="#8cbeff" stroke-opacity=".55"/><text x="598" y="152" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="15" font-weight="700" letter-spacing="1.5" fill="#f4f4f6">02 · AGENTS</text><text x="598" y="174" text-anchor="middle" font-family="Inter,sans-serif" font-size="13.5" fill="#9a9aa4">research · script · cut</text></g><g><rect x="399" y="281" width="216" height="62" rx="10" fill="#0c0c11" stroke="#8cbeff" stroke-opacity=".55"/><text x="507" y="307" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="15" font-weight="700" letter-spacing="1.5" fill="#f4f4f6">03 · DISTRIBUTION</text><text x="507" y="329" text-anchor="middle" font-family="Inter,sans-serif" font-size="13.5" fill="#9a9aa4">short form · long form · ads</text></g><g><rect x="105" y="281" width="216" height="62" rx="10" fill="#0c0c11" stroke="#8cbeff" stroke-opacity=".55"/><text x="213" y="307" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="15" font-weight="700" letter-spacing="1.5" fill="#f4f4f6">04 · CONVERSION</text><text x="213" y="329" text-anchor="middle" font-family="Inter,sans-serif" font-size="13.5" fill="#9a9aa4">funnel · DMs · calls</text></g><g><rect x="14" y="126" width="216" height="62" rx="10" fill="#0c0c11" stroke="#8cbeff" stroke-opacity=".55"/><text x="122" y="152" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="15" font-weight="700" letter-spacing="1.5" fill="#f4f4f6">05 · SIGNAL</text><text x="122" y="174" text-anchor="middle" font-family="Inter,sans-serif" font-size="13.5" fill="#9a9aa4">metrics rewrite the plan</text></g><text x="18" y="392" font-family="JetBrains Mono,monospace" font-size="11" letter-spacing="2" fill="#55555f">SCHEMATIC · ONE LOOP, RUNNING WITHOUT YOU IN THE ROOM</text></svg></div>
     <a class="cta ctaMain">Build my factory →</a>
     <div class="dates" id="dates"></div>
   </div>
@@ -762,17 +766,17 @@
     <div class="ba2">
       <div class="bacard">
         <div class="who">Timon Kriek</div><div class="role">Founder &amp; creator · GIIFTD Academy</div>
-        <div class="res">1.4M+ followers · content-to-revenue engine live</div>
+        <div class="bres">1.4M+ followers · content-to-revenue engine live</div>
         <div class="row"><div class="b"><div class="lab">Before</div><p>Posting manually. Monetisation inconsistent. Audience growing fast with no clear path to revenue.</p></div><div class="ar">→</div><div class="a"><div class="lab">After</div><p>Timon led the content. We built the business, monetisation and AI systems behind it: a content-to-revenue engine with predictable monetisation.</p></div></div>
       </div>
       <div class="bacard">
         <div class="who">Anas Ben Meidoub</div><div class="role">Partner · Ryad VC</div>
-        <div class="res">2x international revenue potential in 4 months</div>
+        <div class="bres">2x international revenue potential in 4 months</div>
         <div class="row"><div class="b"><div class="lab">Before</div><p>Scaling a VC-backed operation across geographies with no systematic expansion approach.</p></div><div class="ar">→</div><div class="a"><div class="lab">After</div><p>Data-driven expansion deployed. Three emerging markets identified and partnerships secured inside four months.</p></div></div>
       </div>
       <div class="bacard">
         <div class="who">Dr Kat Kesty, MD</div><div class="role">St. Petersburg Skin &amp; Laser</div>
-        <div class="res">$1.2M to $3.6M in 23 months</div>
+        <div class="bres">$1.2M to $3.6M in 23 months</div>
         <div class="row"><div class="b"><div class="lab">Before</div><p>A physician-led practice with a modest following and growth tied to referrals.</p></div><div class="ar">→</div><div class="a"><div class="lab">After</div><p>Personal brand, content, VSL and practice systems installed. A second fellowship-trained doctor added, both fully booked.</p></div></div>
       </div>
     </div>
@@ -783,7 +787,7 @@
         <div class="flagsplit">
           <div>
             <div class="nm2">Dr Kat Kesty, MD · St. Petersburg Skin &amp; Laser</div>
-            <div class="money">~$1.3M → ~$2.3M ARR · doubled in 24 months</div>
+            <div class="money">$1.2M → $3.6M · 23 months</div>
             <p>The protocol applied to her personal brand, content, VSL, and the systems behind the practice. Healthy month-over-month growth, a second fellowship-trained doctor added (Dr Chelsea Kesty), both fully booked today.</p>
             <p style="margin-top:10px;">This one you can verify yourself. The VSL and consultation engine we designed still run on their site right now. That is the practice, that is the team, that is the machine, live in production.</p>
             <div class="mods"><span>Personal brand systems</span><span>Content engine</span><span>VSL &amp; consult funnel</span><span>Monetisation engine</span></div>
@@ -800,9 +804,9 @@
           <div>
             <div class="nm2">Timon Kriek · GIIFTD</div>
             <div class="money">1.4M+ on Instagram · ~3M across platforms</div>
-            <p>This is the deepest build in the portfolio. We architected the monetisation systems behind the audience, and engineered the offer, curriculum, and delivery infrastructure of the education business itself: the funnels, the product experience, the systems that turned billions of views into predictable revenue, running without him on camera every day.</p>
+            <p>This is the deepest build in the portfolio. We architected the monetisation systems behind the audience, and engineered the offer, curriculum, and delivery infrastructure of the education business itself: the funnels, the product experience, the systems that turned over a billion views into predictable revenue, running without him on camera every day.</p>
             <div class="mods"><span>Offer engineering</span><span>Curriculum &amp; delivery systems</span><span>Funnel architecture</span><span>Monetisation engine</span></div>
-            <a class="igchip" href="https://www.instagram.com/timon.kriek/" target="_blank" rel="noopener"><span class="igdot"></span>@timon.kriek · <b>1M followers</b> ↗</a>
+            <a class="igchip" href="https://www.instagram.com/timon.kriek/" target="_blank" rel="noopener"><span class="igdot"></span>@timon.kriek · <b>1.4M followers</b> ↗</a>
           </div>
           <div>
             <div class="figdock">
@@ -847,10 +851,6 @@
         <div class="money">Systems + monetisation behind the brand</div>
         <p>Celebrity fitness trainer. We built and advised the monetisation systems and business strategy behind the brand.</p>
         <a class="igchip" href="https://www.instagram.com/iamsimoneestelle/" target="_blank" rel="noopener"><span class="igdot"></span>@iamsimoneestelle · <b>67K followers</b> ↗</a></div>
-      <div class="res"><span class="cat">Venture Capital</span>
-        <div class="nm2">Anas Ben Meidoub · Ryad VC</div>
-        <div class="money">2x international revenue potential · 4 months</div>
-        <p>Data-driven expansion strategy: three emerging markets identified, key partnerships secured inside four months.</p></div>
       <div class="res"><span class="cat">Creator · Women’s Transformation</span>
         <div class="nm2">Amanda Ancheta · SHE RISES</div>
         <div class="money">37K followers · monetisation engine in build</div>
@@ -903,7 +903,7 @@
     <div class="igrid">
       <!-- Live counts pulled from Instagram. Swap the initial-avatars for real profile screenshots when ready. -->
       <div class="ig"><div class="top"><span class="av"><img src="avatars/timon.jpg" alt="Timon Kriek"></span><div class="who"><div class="handle">timon.kriek <i class="vf">✓</i></div><div class="nm">Timon Kriek 🇿🇦</div></div></div>
-        <div class="stats"><div><b>304</b><span>posts</span></div><div><b>1M</b><span>followers</span></div><div><b>314</b><span>following</span></div></div>
+        <div class="stats"><div><b>304</b><span>posts</span></div><div><b>1.4M</b><span>followers</span></div><div><b>277</b><span>following</span></div></div>
         <div class="tagrow">Monetisation systems · business + AI strategy</div><div class="followbtn">Follow</div>
       <div class="ig"><div class="top"><span class="av"><img src="avatars/amanda.jpg" alt="Amanda Ancheta"></span><div class="who"><div class="handle">amandaancheta_</div><div class="nm">Amanda Ancheta · SHE RISES</div></div></div>
         <div class="stats"><div><b>262</b><span>posts</span></div><div><b>37K</b><span>followers</span></div><div><b>112</b><span>following</span></div></div>
@@ -937,7 +937,7 @@
         <div class="tagrow">Monetisation systems · business strategy</div><div class="followbtn">Follow</div></div>
     </div>
     <div class="center"><div class="combined">3M+ FOLLOWERS</div>
-    <p class="lead center" style="margin-top:8px;">across nine creator and media accounts whose monetisation systems and business strategy we built and advised.</p></div>
+    <p class="lead center" style="margin-top:8px;">across eleven creator and media accounts whose monetisation systems and business strategy we built and advised.</p></div>
     <div class="slot">[ SLOT · Add graduate before/after screenshots here after cohort 1 ]</div>
 
     <div id="price"></div>
@@ -961,7 +961,7 @@
     <div class="slash"><s>$1,997</s><span class="ar">→</span><b>$297</b><span class="save">save $1,700 · founding cohort only</span></div>
     <div class="pricecards" id="priceCards">
       <div class="pc best"><div class="amt">$297</div><div class="lbl">pay in full</div><a class="cta ctaBuy" data-plan="full" style="margin-top:0;">Get in</a></div>
-      <div class="pc"><div class="amt">$167<small>×2</small></div><div class="lbl">split pay</div><a class="cta ctaBuy" data-plan="split" style="margin-top:0;background:transparent;border:1px solid rgba(190,140,255,.5);color:var(--lav);box-shadow:none;">Split it</a></div>
+      <div class="pc"><div class="amt">$167<small>×2</small></div><div class="lbl">split pay · $334 total</div><a class="cta ctaBuy" data-plan="split" style="margin-top:0;background:transparent;border:1px solid rgba(190,140,255,.5);color:var(--lav);box-shadow:none;">Split it</a></div>
     </div>
     </div>
     <div class="founding" id="founding">
@@ -1171,7 +1171,7 @@ document.getElementById('tickIn').innerHTML = (isCart
 
 // CTA wiring
 document.querySelectorAll('.ctaMain').forEach(a=>{ a.href = isCart ? "#price" : WAITLIST_URL; if(!isCart) a.textContent = "Request an invitation →"; });
-document.querySelectorAll('.ctaBuy').forEach(a=>{ a.href = isCart ? (a.dataset.plan==='split'?SPLIT_URL:CHECKOUT_URL) : WAITLIST_URL; if(!isCart) a.textContent="Request an invitation"; });
+document.querySelectorAll('.ctaBuy').forEach(a=>{ const _u=(a.dataset.plan==='split'?SPLIT_URL:CHECKOUT_URL); a.href = (isCart && _u && _u!=='#') ? _u : WAITLIST_URL; if(!isCart) a.textContent="Request an invitation"; });
 document.querySelector('.sticky a').href = isCart ? "#price" : WAITLIST_URL;
 document.getElementById('stickyText').textContent = isCart ? "Doors open · founding cohort" : "Merlyn Works · founding cohort · January 2027";
 document.getElementById('pricing').hidden = !isCart;
