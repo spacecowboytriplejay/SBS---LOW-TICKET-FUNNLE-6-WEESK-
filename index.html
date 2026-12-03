@@ -1070,7 +1070,7 @@
     <div class="kick">// three ways in</div>
     <h2>Pick your door.</h2>
     <div class="ways">
-      <div class="way"><div class="k">Free · now</div><h3>The Space Cowboys</h3><p>The free community where operators build in public, share what is working and hear first when doors open.</p><a href="https://t.me/+eiV7rWbkxb44MzRk" target="_blank" rel="noopener">Join the community →</a></div>
+      <div class="way"><div class="k">Free · now</div><h3>The Space Cowboys</h3><p>The free community where operators build in public, share what is working and hear first when doors open.</p><a href="https://www.frontiersyndicate.co/?utm_source=merlyn&utm_medium=three_ways&utm_campaign=syndicate_launch#apply">Apply to join →</a></div>
       <div class="way main"><div class="k">Founding cohort · January 2027</div><h3>Merlyn Works</h3><p>Install the content factory yourself, with the protocol, the agent stack and our team on weekly calls. By invitation.</p><a href="#invite">Request an invitation →</a></div>
       <div class="way"><div class="k">Done for you · by application</div><h3>SelfBuiltSystems</h3><p>Our team architects and installs the factory inside your company, then trains the two seats that run it.</p><a href="https://www.selfbuiltsystems.com/sbs-ai?utm_source=merlynworks&amp;utm_medium=web&amp;utm_campaign=ways_in" rel="noopener">Book a strategy call →</a></div>
     </div>
@@ -1211,13 +1211,22 @@ _tick();setInterval(_tick,1000);
     // ManyChat keyword DMs append a contact token: keep it so the DM and the lead join up.
     var mc=q.get('mcp_token')||ft.mc; if(mc) d.set('manychat_token',mc);
     var btn=form.querySelector('button[type=submit]'); btn.disabled=true; btn.textContent='Sending…';
-    fetch(LEAD_ENDPOINT,{method:'POST',body:d}).then(function(r){return r.json();}).catch(function(){return {ok:true};}).then(function(j){
+    var err=form.querySelector('.inv-err');
+    if(!err){ err=document.createElement('p'); err.className='inv-err'; err.setAttribute('role','alert'); err.style.cssText='color:#ff6b6b;font-size:13px;margin:10px 0 0;'; btn.parentNode.insertBefore(err,btn.nextSibling); }
+    err.textContent='';
+    // Success is shown only when the intake confirms the save. One retry covers a dropped
+    // connection; after that the visitor sees an error instead of a false "you're in".
+    function send(){ return fetch(LEAD_ENDPOINT,{method:'POST',body:d,keepalive:true}).then(function(r){return r.json();}).then(function(j){ if(!j||!j.ok) throw new Error('intake'); return j; }); }
+    send().catch(function(){ return new Promise(function(res){setTimeout(res,1200);}).then(send); }).then(function(j){
       document.getElementById('invPos').textContent = j && j.position ? '#'+j.position : 'In';
       var url=new URL(location.origin+location.pathname); url.searchParams.set('ref', (j&&j.id)||ft.id);
       document.getElementById('invRef').value=url.toString();
       form.hidden=true; done.hidden=false;
       if(typeof fbq==='function') fbq('track','Lead',{content_name:'merlyn-invite'});
       if(window.gtag) gtag('event','generate_lead',{route:'factory'});
+    }).catch(function(){
+      btn.disabled=false; btn.textContent='Request invitation →';
+      err.textContent='That did not go through. Check your connection and try again.';
     });
   });
   document.getElementById('invCopy').addEventListener('click',function(){ var i=document.getElementById('invRef'); i.select(); try{navigator.clipboard.writeText(i.value);}catch(e){document.execCommand('copy');} this.textContent='Copied'; });
